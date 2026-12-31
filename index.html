@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cyber">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黎昕 · 个人IP与未来成长互动主页 | 2026 → 2036</title>
+  <style>
+    :root {
+      --bg: #08101f;
+      --bg-elev: #0f1b33;
+      --bg-card: rgba(17, 30, 56, 0.72);
+      --bg-card-solid: #12203b;
+      --border: rgba(112, 168, 255, 0.22);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --text: #eef4ff;
+      --text-muted: #9db2d4;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.16);
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --shadow: 0 24px 60px rgba(2, 8, 23, 0.55);
+      --grid-line: rgba(56, 189, 248, 0.06);
+      --hero-glow-1: rgba(37, 99, 235, 0.34);
+      --hero-glow-2: rgba(245, 185, 66, 0.20);
+      --radius: 20px;
+      --font-sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+      --font-serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+    }
+
+    html[data-theme="komorebi"] {
+      --bg: #f8f5ef;
+      --bg-elev: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --bg-card-solid: #ffffff;
+      --border: rgba(30, 58, 138, 0.14);
+      --border-strong: rgba(217, 119, 6, 0.42);
+      --text: #13203b;
+      --text-muted: #526485;
+      --accent: #1d4ed8;
+      --accent-2: #1e3a8a;
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.13);
+      --accent-soft: rgba(29, 78, 216, 0.09);
+      --shadow: 0 20px 48px rgba(19, 32, 59, 0.10);
+      --grid-line: rgba(30, 58, 138, 0.045);
+      --hero-glow-1: rgba(245, 158, 11, 0.18);
+      --hero-glow-2: rgba(37, 99, 235, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.4s ease;
+    }
+    .orb-1 {
+      width: 520px; height: 520px;
+      top: -120px; left: -120px;
+      background: radial-gradient(circle, var(--hero-glow-1), transparent 70%);
+    }
+    .orb-2 {
+      width: 520px; height: 520px;
+      top: 120px; right: -140px;
+      background: radial-gradient(circle, var(--hero-glow-2), transparent 70%);
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand-avatar {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover, nav a.active {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-family: inherit;
+    }
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px var(--accent-soft);
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 88px;
+    }
+    section {
+      margin-bottom: 84px;
+      scroll-margin-top: 86px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .section-kicker::before {
+      content: "";
+      width: 22px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      border-radius: 2px;
+    }
+    .section-title {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 560px;
+    }
+
+    /* Hero / Section 1: Identity & IP Showcase */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .identity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px var(--gold-soft);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+    .hero-title {
+      font-size: clamp(34px, 4.4vw, 52px);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .hero-title .grad {
+      background: linear-gradient(120deg, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-bio {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      max-width: 600px;
+    }
+    .hero-bio strong { color: var(--text); font-weight: 600; }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .tag {
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .tag.gold {
+      background: var(--gold-soft);
+      border-color: rgba(245, 185, 66, 0.35);
+      color: var(--gold);
+    }
+
+    .profile-mini-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      margin-bottom: 22px;
+    }
+    .profile-mini-avatar {
+      width: 66px; height: 66px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid var(--border-strong);
+    }
+    .profile-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 18px;
+      font-size: 13px;
+    }
+    .profile-meta span { color: var(--text-muted); }
+    .profile-meta strong { color: var(--text); font-weight: 600; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.22s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(37, 99, 235, 0.45); }
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-ghost:hover { background: var(--accent-soft); transform: translateY(-2px); }
+
+    /* 3D Interactive IP Stage */
+    .ip-stage-wrap {
+      perspective: 1100px;
+    }
+    .ip-stage {
+      position: relative;
+      border-radius: 26px;
+      padding: 16px;
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.22), rgba(245, 185, 66, 0.14) 55%, var(--bg-card-solid));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+    }
+    .ip-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0c172c;
+      aspect-ratio: 3 / 4;
+    }
+    .ip-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease, filter 0.35s ease;
+    }
+    .ip-stage:hover .ip-frame img {
+      transform: scale(1.03);
+    }
+    .ip-badge-top {
+      position: absolute;
+      top: 12px; left: 12px; right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .ip-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(8, 16, 31, 0.72);
+      color: #eef4ff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+    }
+    .ip-speech {
+      position: absolute;
+      left: 12px; right: 12px; bottom: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(8, 16, 31, 0.80);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      backdrop-filter: blur(12px);
+      color: #eef4ff;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .ip-speech-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #f5b942;
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .ip-mode-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .ip-mode-btn {
+      padding: 9px 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .ip-mode-btn.active, .ip-mode-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Section 2: Real Experience & Portfolio */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .exp-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .exp-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+    .exp-card.hidden { display: none; }
+    .exp-thumb {
+      position: relative;
+      height: 196px;
+      background: #0c172c;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .exp-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .exp-thumb:hover img { transform: scale(1.06); }
+    .exp-thumb.logo-fit img {
+      object-fit: contain;
+      background: #ffffff;
+      padding: 14px;
+    }
+    .exp-thumb-visual {
+      height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(245, 185, 66, 0.16));
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-thumb-visual .big-metric {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+    .exp-thumb-visual .sub-metric {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 10px; bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(8, 16, 31, 0.78);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .exp-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .exp-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .exp-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .exp-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mini-tag {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Section 3: Career Direction + Interactive Radar */
+    .career-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .career-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .career-option {
+      text-align: left;
+      padding: 20px 22px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      font-family: inherit;
+    }
+    .career-option:hover {
+      border-color: var(--border-strong);
+      transform: translateX(4px);
+    }
+    .career-option.active {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft), var(--gold-soft));
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.18);
+    }
+    .career-option-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .career-role {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .career-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .career-summary {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .radar-panel {
+      border-radius: 22px;
+      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .radar-svg-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 6px 0 12px;
+    }
+    .radar-svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      overflow: visible;
+    }
+    .radar-detail {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-size: 13.5px;
+    }
+    .radar-detail h4 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+    .radar-detail p { color: var(--text-muted); margin-bottom: 8px; }
+    .radar-detail .bridge {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* Section 4: 4-Year Action Plan (Interactive Checklist + Editable) */
+    .plan-shell {
+      border-radius: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 26px;
+      backdrop-filter: blur(12px);
+    }
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .year-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .year-tab {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .year-tab.active {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      border-color: transparent;
+    }
+    .progress-box {
+      min-width: 240px;
+      flex: 0 1 320px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .progress-label strong { color: var(--gold); }
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.35s ease;
+    }
+    .year-banner {
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .year-banner h3 { font-size: 17px; font-weight: 800; }
+    .year-banner span { font-size: 13px; color: var(--text-muted); }
+
+    .plan-items {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .plan-item {
+      display: grid;
+      grid-template-columns: 26px 1fr auto;
+      gap: 14px;
+      align-items: start;
+      padding: 16px 18px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-elev) 70%, transparent);
+      transition: all 0.2s ease;
+    }
+    .plan-item.done {
+      border-color: rgba(56, 189, 248, 0.45);
+      opacity: 0.85;
+    }
+    .plan-item.done .plan-action {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .plan-check {
+      width: 22px; height: 22px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .plan-action { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .plan-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .plan-meta .pill-time {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .plan-meta .pill-deliverable {
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .del-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .del-btn:hover { color: #ef4444; border-color: #ef4444; }
+
+    .add-plan-form {
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr 1.2fr auto;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+    .add-plan-form input {
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .add-plan-form input:focus { outline: none; border-color: var(--accent); }
+
+    /* Section 5: 2036 Postcard Generator */
+    .capsule-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 26px;
+      align-items: center;
+      padding: 26px;
+      border-radius: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .capsule-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .capsule-form label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .capsule-form input, .capsule-form textarea, .capsule-form select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .capsule-form textarea { min-height: 92px; resize: vertical; }
+    .canvas-preview-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      background: #08101f;
+    }
+    #postcardCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 9, 20, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-card {
+      max-width: 920px;
+      width: 100%;
+      background: #0f1b33;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      color: #eef4ff;
+    }
+    .lightbox-img-wrap {
+      max-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #070e1c;
+    }
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+    }
+    .lightbox-bar {
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .lightbox-close {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .career-grid, .capsule-grid { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .add-plan-form { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .exp-grid { grid-template-columns: 1fr; }
+      .profile-meta { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#identity" class="brand">
+        <img src="assets/ip_avatar.png" alt="黎昕 IP 头像" class="brand-avatar" />
+        <div>
+          黎昕 · LI XIN
+          <span class="brand-sub">GPNU · 教技师2班 · VISUAL × AIGC</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#identity">头像与简介</a>
+        <a href="#experience">真实经历</a>
+        <a href="#career">职业方向</a>
+        <a href="#plan">四年行动计划</a>
+        <a href="#capsule">2036明信片</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" title="切换视觉氛围主题">
+        <span id="themeIcon">☀</span>
+        <span id="themeLabel">切换木漏日</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 板块一：头像与简介 + IP主形象互动台 -->
+    <section id="identity">
+      <div class="hero-grid">
+        <div>
+          <div class="identity-pill">
+            <span class="pulse-dot"></span>
+            广东技术师范大学 · 教育科学学院 · 2026级大一新生
+          </div>
+          <h1 class="hero-title">
+            以<span class="grad">技术理性</span>塑形，<br />
+            用<span class="grad">视觉温度</span>叙事。
+          </h1>
+          <p class="hero-bio">
+            你好，我是<strong>黎昕</strong>（教育技术学（师范）2班）。我喜欢在<strong>视觉传达设计</strong>、<strong>AIGC 定制工作流</strong>与<strong>代码工程实践</strong>的交汇处探索表达——既能沉下心调试一张海报的网格比例与光影细节，也热爱把力量训练里的长期主义带进每天的创作与学习里。
+          </p>
+
+          <div class="tag-row">
+            <span class="tag gold">教育技术学（师范）</span>
+            <span class="tag">视觉传达与海报设计</span>
+            <span class="tag">ComfyUI / AIGC 工作流</span>
+            <span class="tag">Python 与网页工程</span>
+            <span class="tag">规律健身 · 细节控</span>
+          </div>
+
+          <div class="profile-mini-card">
+            <img src="assets/ip_avatar.png" alt="黎昕头像" class="profile-mini-avatar" />
+            <div class="profile-meta">
+              <div><span>姓名：</span><strong>黎昕</strong></div>
+              <div><span>班级：</span><strong>教技师 2 班</strong></div>
+              <div><span>院校：</span><strong>广东技术师范大学</strong></div>
+              <div><span>IP 伴生体：</span><strong>棱镜 · Prism（创意节点）</strong></div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#experience" class="btn-primary">浏览我的真实作品 →</a>
+            <a href="#plan" class="btn-ghost">查看大学四年行动清单</a>
+          </div>
+        </div>
+
+        <!-- 个人 IP 主形象互动展台 -->
+        <div class="ip-stage-wrap">
+          <div class="ip-stage" id="ipStage">
+            <div class="ip-frame">
+              <img src="assets/ip_hero.png" alt="黎昕个人IP主形象" id="ipHeroImg" />
+              <div class="ip-badge-top">
+                <span class="ip-chip">IP NO.01 · LI XIN</span>
+                <span class="ip-chip" id="ipStatusTag">CREATIVE MODE</span>
+              </div>
+              <div class="ip-speech">
+                <div class="ip-speech-title">
+                  <span id="ipSpeaker">棱镜 · 实时状态播报</span>
+                  <span id="ipMoodMetric">专注度 94%</span>
+                </div>
+                <div id="ipQuote">
+                  “深科技蓝代表工程与秩序，暖金木漏日代表表达与温度。胸口的折纸书页徽章，是广师大‘技术×师范’给我的起点。”
+                </div>
+              </div>
+            </div>
+            <div class="ip-mode-bar" role="tablist" aria-label="切换IP形象状态">
+              <button class="ip-mode-btn active" data-mode="design" type="button">✦ 日常创作态</button>
+              <button class="ip-mode-btn" data-mode="fitness" type="button">⚡ 自律蓄能态</button>
+              <button class="ip-mode-btn" data-mode="future" type="button">◈ 2036未来态</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块二：真实经历（我做过什么） -->
+    <section id="experience">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 · REAL EXPERIENCE</div>
+          <h2 class="section-title">真实经历与阶段性作品</h2>
+          <p class="section-desc">以下均为大一阶段真实完成的设计练习、课程项目与技术折腾记录，点击带图卡片可放大查看原图。</p>
+        </div>
+        <div class="filter-bar" id="expFilters">
+          <button class="filter-btn active" data-cat="all" type="button">全部经历</button>
+          <button class="filter-btn" data-cat="visual" type="button">视觉设计</button>
+          <button class="filter-btn" data-cat="aigc" type="button">AIGC与动态</button>
+          <button class="filter-btn" data-cat="code" type="button">编程与课程</button>
+        </div>
+      </div>
+
+      <div class="exp-grid" id="expGrid">
+        <!-- Card 1 -->
+        <article class="exp-card" data-cat="visual">
+          <div class="exp-thumb" data-lightbox="assets/work_poster_01.jpg" data-caption="《无界·新章》系列海报 01《破界·形》— 媒介无界（A3 300dpi 分层输出）">
+            <img src="assets/work_poster_01.jpg" alt="《破界·形》海报" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <div class="exp-body">
+            <div class="exp-cat">视觉设计 · 大广赛命题创作</div>
+            <h3 class="exp-title">《无界·新章》三联创意海报</h3>
+            <p class="exp-desc">围绕“AI‘无界’ 创意赋新章”命题，构建“破界·形 / 融界·韵 / 无界·境”递进叙事，完成 3508×4961px A3 300dpi 成图与 6 层标准可编辑 PSD。</p>
+            <div class="exp-tags">
+              <span class="mini-tag">A3 300dpi</span>
+              <span class="mini-tag">PSD分层规范</span>
+              <span class="mini-tag">三联叙事</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="exp-card" data-cat="visual">
+          <div class="exp-thumb" data-lightbox="assets/work_poster_02.jpg" data-caption="《无界·新章》系列海报 02《融界·韵》— 东方文脉 × 数字算法">
+            <img src="assets/work_poster_02.jpg" alt="《融界·韵》海报" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <div class="exp-body">
+            <div class="exp-cat">视觉设计 · 东方数字美学</div>
+            <h3 class="exp-title">东方意境与算法的视觉转译</h3>
+            <p class="exp-desc">在《融界·韵》与《无界·境》中尝试抛弃直白符号堆砌，用暗翠玉石榫卯、烟墨琉璃与莫比乌斯棱镜光门表达传统文化与算法的共生关系。</p>
+            <div class="exp-tags">
+              <span class="mini-tag">东方美学</span>
+              <span class="mini-tag">版式网格</span>
+              <span class="mini-tag">概念提案</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="exp-card" data-cat="visual">
+          <div class="exp-thumb logo-fit" data-lightbox="assets/work_gpnu_logo.png" data-caption="广东技术师范大学 70 周年校庆 LOGO 设计方案（矢量 SVG + 分层 PSD + A4 图册）">
+            <img src="assets/work_gpnu_logo.png" alt="广师大70周年校庆LOGO" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <div class="exp-body">
+            <div class="exp-cat">品牌视觉 · 校园课程实践</div>
+            <h3 class="exp-title">广师大 70 周年校庆 LOGO 方案</h3>
+            <p class="exp-desc">以 45° 斜切几何网格构建“70”：数字“7”的折线电路寓意工科技术理性，“0”的负空间书页与光束呼应师范育人传承，输出矢量 SVG 与 A4 设计图册。</p>
+            <div class="exp-tags">
+              <span class="mini-tag">标志设计</span>
+              <span class="mini-tag">负空间构图</span>
+              <span class="mini-tag">矢量SVG</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="exp-card" data-cat="aigc">
+          <div class="exp-thumb" data-lightbox="assets/work_moon_wallpaper.jpg" data-caption="《月镜独奏》4K 动态壁纸与局部细节光影精修实践">
+            <img src="assets/work_moon_wallpaper.jpg" alt="《月镜独奏》4K动态壁纸" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <div class="exp-body">
+            <div class="exp-cat">AIGC 工作流 · 光影与动态</div>
+            <h3 class="exp-title">ComfyUI 工作流与 4K 动态壁纸</h3>
+            <p class="exp-desc">实践 ComfyUI 多 LoRA 组合与 FLUX Krea2 壁纸图鉴生成，针对手脚解剖细节与光影纯净度进行多轮局部重绘，并封装为《月镜独奏》4K 动态网页壁纸与 Colab A100 云端笔记本。</p>
+            <div class="exp-tags">
+              <span class="mini-tag">ComfyUI</span>
+              <span class="mini-tag">细节重绘</span>
+              <span class="mini-tag">Colab云端算力</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="exp-card" data-cat="code">
+          <div class="exp-thumb-visual">
+            <div class="big-metric">13 / 14</div>
+            <div class="sub-metric">Python 课程项目 · 6 项核心功能 · 0 第三方依赖</div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-cat">编程与协作 · 教技师2班第四组</div>
+            <h3 class="exp-title">Python 简易计算器开发与答辩</h3>
+            <p class="exp-desc">与小组成员协作完成需求边界划定、五模块架构拆解、四类异常容错处理及 14 项测试用例复盘，完成 5 分钟结构化汇报与答辩演练。</p>
+            <div class="exp-tags">
+              <span class="mini-tag">Python基础</span>
+              <span class="mini-tag">计算思维</span>
+              <span class="mini-tag">团队协作</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="exp-card" data-cat="code aigc">
+          <div class="exp-thumb" data-lightbox="assets/work_poster_03.jpg" data-caption="《无界·新章》03《无界·境》与多模态 AI 工具协同探索">
+            <img src="assets/work_poster_03.jpg" alt="《无界·境》" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <div class="exp-body">
+            <div class="exp-cat">跨界学习 · 工程化与自律</div>
+            <h3 class="exp-title">像素风 MV 音画与文档工程化</h3>
+            <p class="exp-desc">探索像素风 MV 视听叙事、用 Node 脚本工程化排版《事实》读书汇报 PPT，并在日常坚持规律力量训练，用稳定作息支撑高强度创作复盘。</p>
+            <div class="exp-tags">
+              <span class="mini-tag">音画叙事</span>
+              <span class="mini-tag">代码辅助设计</span>
+              <span class="mini-tag">健身自律</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 板块三：职业方向（我想往哪里走） -->
+    <section id="career">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 · CAREER COMPASS</div>
+          <h2 class="section-title">职业方向探索与能力模型</h2>
+          <p class="section-desc">结合教育技术学（师范）专业底色与当前实践积累，点击下方方向切换实时能力权重图。</p>
+        </div>
+      </div>
+
+      <div class="career-grid">
+        <div class="career-list" id="careerList">
+          <button class="career-option active" data-career="visual_ai" type="button">
+            <div class="career-option-top">
+              <span class="career-role">主航道 · AI 交互视觉设计师</span>
+              <span class="career-badge">核心匹配 95%</span>
+            </div>
+            <p class="career-summary">以视觉传达审美为主导，驾驭 ComfyUI / 生成式视频与交互网页，输出高一致性的品牌视觉、动态叙事短片与沉浸式数字体验。</p>
+          </button>
+
+          <button class="career-option" data-career="edtech_ui" type="button">
+            <div class="career-option-top">
+              <span class="career-role">专业融合 · 智能教育数字内容设计师</span>
+              <span class="career-badge">师范特色</span>
+            </div>
+            <p class="career-summary">立足教育技术学专业，将抽象知识与教学设计转化为交互课件、可视化知识图谱与沉浸式数字教材，让学习更直观有温度。</p>
+          </button>
+
+          <button class="career-option" data-career="creative_tech" type="button">
+            <div class="career-option-top">
+              <span class="career-role">技术延展 · 创意技术开发者</span>
+              <span class="career-badge">工程跨界</span>
+            </div>
+            <p class="career-summary">结合 Python、前端交互与云端算力工作流，把设计灵感直接做成可运行的网页、动态壁纸或轻量创意工具，打通“创意到落地”。</p>
+          </button>
+        </div>
+
+        <div class="radar-panel">
+          <div class="radar-svg-wrap">
+            <svg class="radar-svg" viewBox="-155 -140 310 280" id="radarSvg" aria-label="六维能力雷达图"></svg>
+          </div>
+          <div class="radar-detail" id="radarDetail">
+            <h4>AI 交互视觉设计师 · 能力侧重</h4>
+            <p>核心产出：视觉创意海报、IP 延展体系、AI 动态叙事短片、高完成度交互展示页。</p>
+            <div class="bridge"><strong>与现有经历衔接：</strong>已具备《无界·新章》A3 分层海报、校庆 LOGO 与 ComfyUI 局部精修实战经验，下一步重点补齐动态图形（Motion）与系统化交互设计。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块四：大学四年行动计划（可检查 · 可逐年调整） -->
+    <section id="plan">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 · 4-YEAR ACTION PLAN</div>
+          <h2 class="section-title">大学四年行动计划（2026–2030）</h2>
+          <p class="section-desc">每项均含具体行动、时间节点与可检查成果。你可以直接勾选完成进度，或根据实际成长逐年增删调整（自动保存在本地浏览器）。</p>
+        </div>
+      </div>
+
+      <div class="plan-shell">
+        <div class="plan-top">
+          <div class="year-tabs" id="yearTabs">
+            <button class="year-tab active" data-year="y1" type="button">大一 · 筑基探索</button>
+            <button class="year-tab" data-year="y2" type="button">大二 · 融合参赛</button>
+            <button class="year-tab" data-year="y3" type="button">大三 · 实战专精</button>
+            <button class="year-tab" data-year="y4" type="button">大四 · 落地跃迁</button>
+          </div>
+          <div class="progress-box">
+            <div class="progress-label">
+              <span>四年总可检查成果进度</span>
+              <strong id="progressText">0% (0/0)</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="year-banner" id="yearBanner">
+          <div>
+            <h3 id="yearTitle">大一（2026.09 – 2027.06）· 夯实视觉、教育技术与编程底层</h3>
+            <span id="yearGoal">阶段重心：建立作品档案习惯，打通“平面设计 + AIGC + 基础代码”三角能力。</span>
+          </div>
+          <button class="btn-ghost" id="resetPlanBtn" type="button" style="padding:7px 14px;font-size:12.5px;">恢复初始计划</button>
+        </div>
+
+        <div class="plan-items" id="planItems"></div>
+
+        <form class="add-plan-form" id="addPlanForm">
+          <input type="text" id="newAction" placeholder="新增本学年具体行动（如：完成1部动态图形短片）" required />
+          <input type="text" id="newTime" placeholder="时间节点（如：2027.11）" required />
+          <input type="text" id="newDeliverable" placeholder="可检查成果（如：B站/作品集发布1080P视频）" required />
+          <button type="submit" class="btn-primary" style="padding:10px 18px;">+ 添加计划</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 板块五：2036 未来互动明信片 -->
+    <section id="capsule">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">05 · INTERACTIVE TIME CAPSULE</div>
+          <h2 class="section-title">给 2036 年的自己 · 互动明信片生成</h2>
+          <p class="section-desc">写下一句十年约定或访客寄语，实时生成一张带个人 IP 徽记的 2026 → 2036 视觉明信片并支持保存。</p>
+        </div>
+      </div>
+
+      <div class="capsule-grid">
+        <div class="capsule-form">
+          <div>
+            <label for="cardSender">署名 / 身份</label>
+            <input type="text" id="cardSender" value="2026 · 大一的黎昕（教技师2班）" maxlength="32" />
+          </div>
+          <div>
+            <label for="cardMessage">写给 2036 年的一句话</label>
+            <textarea id="cardMessage" maxlength="90">别怕慢，把每一次光影调试、每一行代码和每一次训练都认真做完，十年后见。</textarea>
+          </div>
+          <div>
+            <label for="cardStyle">明信片视觉配色</label>
+            <select id="cardStyle">
+              <option value="cyber">星曜科技蓝（深蓝 × 流光青 × 暖金）</option>
+              <option value="komorebi">木漏日暖白（纸感米白 × 暖琥珀 × 深靛蓝）</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+            <button type="button" class="btn-primary" id="downloadCardBtn">↓ 下载明信片 PNG</button>
+            <button type="button" class="btn-ghost" id="randomQuoteBtn">随机灵感寄语</button>
+          </div>
+        </div>
+
+        <div class="canvas-preview-wrap">
+          <canvas id="postcardCanvas" width="960" height="540"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 黎昕（广东技术师范大学 · 教育技术学（师范）2班） · AI辅助个人IP形象设计课程作品 · 真实经历驱动，支持离线访问与交互
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="作品放大预览" />
+      </div>
+      <div class="lightbox-bar">
+        <div id="lightboxCaption" style="font-size:14px;color:#cbd5e1;"></div>
+        <button class="lightbox-close" id="lightboxClose" type="button">关闭 (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Theme Switcher
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const rootEl = document.documentElement;
+
+    function applyTheme(theme) {
+      rootEl.setAttribute('data-theme', theme);
+      localStorage.setItem('lixin_theme', theme);
+      if (theme === 'komorebi') {
+        themeIcon.textContent = '☾';
+        themeLabel.textContent = '切换星曜蓝';
+      } else {
+        themeIcon.textContent = '☀';
+        themeLabel.textContent = '切换木漏日';
+      }
+    }
+    applyTheme(localStorage.getItem('lixin_theme') || 'cyber');
+    themeToggle.addEventListener('click', () => {
+      const next = rootEl.getAttribute('data-theme') === 'cyber' ? 'komorebi' : 'cyber';
+      applyTheme(next);
+    });
+
+    // 2. IP Hero 3D Parallax & Mode Switcher
+    const ipStage = document.getElementById('ipStage');
+    const ipHeroImg = document.getElementById('ipHeroImg');
+    const ipStatusTag = document.getElementById('ipStatusTag');
+    const ipSpeaker = document.getElementById('ipSpeaker');
+    const ipMoodMetric = document.getElementById('ipMoodMetric');
+    const ipQuote = document.getElementById('ipQuote');
+
+    const ipModes = {
+      design: {
+        tag: 'CREATIVE MODE',
+        speaker: '棱镜 · 日常创作态',
+        metric: '专注度 94%',
+        quote: '“深科技蓝代表工程与秩序，暖金木漏日代表表达与温度。胸口的折纸书页徽章，是广师大‘技术×师范’给我的起点。”',
+        filter: 'none'
+      },
+      fitness: {
+        tag: 'DISCIPLINE MODE',
+        speaker: '棱镜 · 自律蓄能态',
+        metric: '耐力值 98%',
+        quote: '“规律训练教会我一件事：好身材和好作品一样，都不是靠一时兴起，而是靠一次次稳定的动作、复盘和渐进超负荷。”',
+        filter: 'contrast(1.06) saturate(1.12)'
+      },
+      future: {
+        tag: '2036 SIGNAL LINK',
+        speaker: '棱镜 · 2036未来连线',
+        metric: '跨时空同步中',
+        quote: '“十年后的我正站在未来广师大的智能视觉实验室里——把今天在教技师2班种下的教育与视觉种子，做成能点亮课堂的沉浸体验。”',
+        filter: 'brightness(1.04) hue-rotate(-6deg)'
+      }
+    };
+
+    document.querySelectorAll('.ip-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ip-mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const m = ipModes[btn.dataset.mode];
+        ipStatusTag.textContent = m.tag;
+        ipSpeaker.textContent = m.speaker;
+        ipMoodMetric.textContent = m.metric;
+        ipQuote.textContent = m.quote;
+        ipHeroImg.style.filter = m.filter;
+      });
+    });
+
+    ipStage.addEventListener('mousemove', (e) => {
+      const rect = ipStage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      ipStage.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 9}deg)`;
+    });
+    ipStage.addEventListener('mouseleave', () => {
+      ipStage.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    // 3. Experience Category Filter & Lightbox
+    const filterBtns = document.querySelectorAll('#expFilters .filter-btn');
+    const expCards = document.querySelectorAll('#expGrid .exp-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        expCards.forEach(card => {
+          const cats = card.dataset.cat.split(' ');
+          card.classList.toggle('hidden', cat !== 'all' && !cats.includes(cat));
+        });
+      });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    document.querySelectorAll('[data-lightbox]').forEach(el => {
+      el.addEventListener('click', () => {
+        lightboxImg.src = el.dataset.lightbox;
+        lightboxCaption.textContent = el.dataset.caption;
+        lightbox.classList.add('open');
+      });
+    });
+    function closeLightbox() { lightbox.classList.remove('open'); }
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    // 4. Career Interactive SVG Radar Chart
+    const radarAxes = ['视觉审美', 'AIGC工作流', '教育技术', '代码工程', '动态叙事', '自律复盘'];
+    const careerData = {
+      visual_ai: {
+        title: 'AI 交互视觉设计师 · 能力侧重',
+        output: '核心产出：品牌与概念视觉海报、个人/商业 IP 体系、AI 辅助动态叙事短片、高颜值交互展页。',
+        bridge: '已具备《无界·新章》A3 分层海报、广师大校庆 LOGO 与 ComfyUI 局部精修经验，下一步重点补齐动态图形（Motion）与叙事分镜。',
+        values: [94, 92, 74, 78, 90, 88]
+      },
+      edtech_ui: {
+        title: '智能教育数字内容设计师 · 能力侧重',
+        output: '核心产出：学科可视化互动课件、沉浸式科普/教学装置、AI 辅助学习产品界面与信息设计。',
+        bridge: '扎根教育技术学（师范）课程体系，能同时理解教学目标拆解与视觉呈现，避免“只有酷炫特效却讲不清知识”的痛点。',
+        values: [84, 82, 96, 76, 86, 88]
+      },
+      creative_tech: {
+        title: '创意技术开发者 · 能力侧重',
+        output: '核心产出：交互式数据/视觉网页、定制化 AIGC 生产管线（ComfyUI/Colab）、轻量级创意工具。',
+        bridge: '已有 Python 计算器全流程开发、前端交互网页、自动化排版脚本与云端算力部署基础，将持续精进前端图形与工程化能力。',
+        values: [80, 90, 72, 95, 82, 90]
+      }
+    };
+
+    const radarSvg = document.getElementById('radarSvg');
+    const radarDetail = document.getElementById('radarDetail');
+
+    function renderRadar(values) {
+      const maxR = 96;
+      const levels = 4;
+      const count = radarAxes.length;
+      let html = '';
+      for (let l = 1; l <= levels; l++) {
+        const r = (maxR / levels) * l;
+        const pts = [];
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count - Math.PI / 2;
+          pts.push(`${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`);
+        }
+        html += `<polygon points="${pts.join(' ')}" fill="none" stroke="rgba(148,163,184,0.26)" stroke-width="1"/>`;
+      }
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count - Math.PI / 2;
+        const x = Math.cos(a) * maxR;
+        const y = Math.sin(a) * maxR;
+        const lx = Math.cos(a) * (maxR + 24);
+        const ly = Math.sin(a) * (maxR + 22);
+        html += `<line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>`;
+        html += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">${radarAxes[i]}</text>`;
+      }
+      const dataPts = values.map((v, i) => {
+        const r = (v / 100) * maxR;
+        const a = (Math.PI * 2 * i) / count - Math.PI / 2;
+        return [Math.cos(a) * r, Math.sin(a) * r];
+      });
+      const polyStr = dataPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      html += `
+        <defs>
+          <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#f5b942" stop-opacity="0.35"/>
+          </linearGradient>
+        </defs>
+        <polygon points="${polyStr}" fill="url(#radarGrad)" stroke="#38bdf8" stroke-width="2.2"/>
+      `;
+      dataPts.forEach(([x, y], i) => {
+        html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#f5b942" stroke="#08101f" stroke-width="1.5"/>`;
+      });
+      radarSvg.innerHTML = html;
+    }
+
+    document.querySelectorAll('#careerList .career-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#careerList .career-option').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const info = careerData[btn.dataset.career];
+        renderRadar(info.values);
+        radarDetail.innerHTML = `
+          <h4>${info.title}</h4>
+          <p>${info.output}</p>
+          <div class="bridge"><strong>与现有经历衔接：</strong>${info.bridge}</div>
+        `;
+      });
+    });
+    renderRadar(careerData.visual_ai.values);
+
+    // 5. 4-Year Editable & Checkable Action Plan
+    const defaultPlans = {
+      y1: {
+        title: '大一（2026.09 – 2027.06）· 筑基与探索',
+        goal: '打通“视觉设计规范 + Python 基础 + AIGC 工作流”底层，沉淀个人第一代作品集。',
+        items: [
+          { id: 'y1-1', action: '完成视觉传达核心课程设计（校庆 LOGO、大广赛系列海报、个人 IP 主页与 2036 动态短片）', time: '2026.10 – 2026.12', deliverable: '沉淀 4 套完整可展示的视觉与动态源文件', done: true },
+          { id: 'y1-2', action: '系统巩固 Python 编程与网页前端三件套（HTML/CSS/JS），建立 Git 代码与作品归档库', time: '2027.01 – 2027.05', deliverable: '完成 2 个独立可访问的交互小网页并托管上线', done: false },
+          { id: 'y1-3', action: '保持每周 4 次规律力量训练，建立“视觉美学与技术复盘笔记”习惯', time: '2026.09 – 2027.06', deliverable: '累计 20 篇以上设计拆解或 ComfyUI 调参复盘', done: false }
+        ]
+      },
+      y2: {
+        title: '大二（2027.09 – 2028.06）· 融合与竞赛',
+        goal: '把教育技术学专业课与动态视觉/交互设计深度结合，通过高含金量赛事检验实战力。',
+        items: [
+          { id: 'y2-1', action: '系统学习教学系统设计、交互原型（Figma）与动态图形（AE / 剪映进阶 + AI 视频工作流）', time: '2027.09 – 2028.01', deliverable: '输出 1 套完整教育类互动课件 UI 原型与动效演示', done: false },
+          { id: 'y2-2', action: '组队参与全国大学生广告艺术大赛、中国大学生计算机设计大赛或“挑战杯”赛道', time: '2028.03 – 2028.06', deliverable: '提交至少 2 项跨学科参赛作品并完成复盘总结', done: false },
+          { id: 'y2-3', action: '备考大学英语四六级及中小学信息技术/教育技术相关教师技能训练', time: '2027.10 – 2028.06', deliverable: '通过英语目标等级并完成 3 次规范试讲录像复盘', done: false }
+        ]
+      },
+      y3: {
+        title: '大三（2028.09 – 2029.06）· 实战与专精',
+        goal: '进入真实项目与实习场景，形成“能设计、会 AI、懂教育、能落地”的个人差异化壁垒。',
+        items: [
+          { id: 'y3-1', action: '加入学院实验室或承接真实数字教育/校园视觉项目，打磨全流程交付与沟通能力', time: '2028.09 – 2029.01', deliverable: '上线 1 个真实投入使用的教学可视化或校园互动项目', done: false },
+          { id: 'y3-2', action: '整理个人 2.0 线上作品集网站（含案例拆解、工作流方法论与开源节点分享）', time: '2029.02 – 2029.04', deliverable: '作品集包含 5 个深度案例并获至少 2 位行业/老师评审建议', done: false },
+          { id: 'y3-3', action: '申请暑期实习（互联网设计团队、智能教育科技公司或 AIGC 创意工作室）', time: '2029.04 – 2029.06', deliverable: '拿到目标方向实习 Offer，验证毕业主航道选择', done: false }
+        ]
+      },
+      y4: {
+        title: '大四（2029.09 – 2030.06）· 落地与跃迁',
+        goal: '高质量完成教育实习与毕业设计，平稳迈向职业第一站或深造阶段。',
+        items: [
+          { id: 'y4-1', action: '完成师范类教育实习，把 AI 可视化与互动叙事真正带进真实课堂并收集学生反馈', time: '2029.09 – 2029.11', deliverable: '形成 1 份基于真实课堂数据的 AI 融合教学实践报告', done: false },
+          { id: 'y4-2', action: '围绕“AIGC 动态视觉与沉浸式教育交互”完成本科毕业设计与论文', time: '2029.12 – 2030.05', deliverable: '交付可交互演示系统 + 论文，顺利通过答辩', done: false },
+          { id: 'y4-3', action: '根据实习反馈明确秋招/春招或升学路径，开启通往 2036 的长期职业成长', time: '2029.09 – 2030.06', deliverable: '落实理想岗位或深造去向，持续迭代个人 IP 主页', done: false }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = 'lixin_4year_plan_v1';
+    let plans = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(defaultPlans);
+    let currentYear = 'y1';
+
+    function savePlans() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(plans));
+    }
+
+    function updateProgress() {
+      let total = 0, done = 0;
+      Object.values(plans).forEach(y => y.items.forEach(it => { total++; if (it.done) done++; }));
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressText').textContent = `${pct}% (${done}/${total})`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function renderPlan() {
+      const y = plans[currentYear];
+      document.getElementById('yearTitle').textContent = y.title;
+      document.getElementById('yearGoal').textContent = '阶段重心：' + y.goal;
+      const container = document.getElementById('planItems');
+      container.innerHTML = '';
+      y.items.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'plan-item' + (item.done ? ' done' : '');
+        div.innerHTML = `
+          <input type="checkbox" class="plan-check" ${item.done ? 'checked' : ''} aria-label="标记完成" />
+          <div>
+            <div class="plan-action">${escapeHtml(item.action)}</div>
+            <div class="plan-meta">
+              <span class="pill-time">⏱ 时间：${escapeHtml(item.time)}</span>
+              <span class="pill-deliverable">✓ 可检查成果：${escapeHtml(item.deliverable)}</span>
+            </div>
+          </div>
+          <button type="button" class="del-btn" title="删除该行动项">移除</button>
+        `;
+        div.querySelector('.plan-check').addEventListener('change', (e) => {
+          item.done = e.target.checked;
+          savePlans();
+          renderPlan();
+        });
+        div.querySelector('.del-btn').addEventListener('click', () => {
+          y.items.splice(idx, 1);
+          savePlans();
+          renderPlan();
+        });
+        container.appendChild(div);
+      });
+      updateProgress();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    document.querySelectorAll('#yearTabs .year-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#yearTabs .year-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentYear = tab.dataset.year;
+        renderPlan();
+      });
+    });
+
+    document.getElementById('addPlanForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const action = document.getElementById('newAction').value.trim();
+      const time = document.getElementById('newTime').value.trim();
+      const deliverable = document.getElementById('newDeliverable').value.trim();
+      if (!action || !time || !deliverable) return;
+      plans[currentYear].items.push({
+        id: 'custom-' + Date.now(),
+        action, time, deliverable, done: false
+      });
+      savePlans();
+      renderPlan();
+      e.target.reset();
+    });
+
+    document.getElementById('resetPlanBtn').addEventListener('click', () => {
+      plans = structuredClone(defaultPlans);
+      savePlans();
+      renderPlan();
+    });
+    renderPlan();
+
+    // 6. Interactive 2036 Postcard Generator (HTML5 Canvas)
+    const canvas = document.getElementById('postcardCanvas');
+    const ctx = canvas.getContext('2d');
+    const cardSender = document.getElementById('cardSender');
+    const cardMessage = document.getElementById('cardMessage');
+    const cardStyle = document.getElementById('cardStyle');
+
+    const presetQuotes = [
+      '别怕慢，把每一次光影调试、每一行代码和每一次训练都认真做完，十年后见。',
+      '愿 2036 年的我，依然保持大一这份对视觉细节的偏执，与对教育温度的敬畏。',
+      '算法会越来越快，但我希望自己永远保有人类独有的审美判断、好奇心与克制。',
+      '从广师大教技师2班出发，用技术和设计把复杂的世界讲给更多人听。'
+    ];
+
+    function wrapText(context, text, x, y, maxWidth, lineHeight) {
+      let line = '';
+      let curY = y;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === '\n') {
+          context.fillText(line, x, curY);
+          line = '';
+          curY += lineHeight;
+          continue;
+        }
+        const test = line + ch;
+        if (context.measureText(test).width > maxWidth && line.length > 0) {
+          context.fillText(line, x, curY);
+          line = ch;
+          curY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) context.fillText(line, x, curY);
+    }
+
+    function drawPostcard() {
+      const w = canvas.width, h = canvas.height;
+      const isLight = cardStyle.value === 'komorebi';
+      ctx.clearRect(0, 0, w, h);
+
+      // Background gradient
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      if (isLight) {
+        bg.addColorStop(0, '#faf6ee');
+        bg.addColorStop(0.55, '#f2ede2');
+        bg.addColorStop(1, '#e6eef9');
+      } else {
+        bg.addColorStop(0, '#071124');
+        bg.addColorStop(0.55, '#0f2144');
+        bg.addColorStop(1, '#132d54');
+      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle architectural grid
+      ctx.strokeStyle = isLight ? 'rgba(30,58,138,0.06)' : 'rgba(56,189,248,0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // Warm golden sunlight rays top-right
+      const glow = ctx.createRadialGradient(w - 130, 80, 10, w - 130, 80, 340);
+      glow.addColorStop(0, isLight ? 'rgba(245,158,11,0.30)' : 'rgba(245,185,66,0.28)');
+      glow.addColorStop(1, 'rgba(245,185,66,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      // Outer border frame
+      ctx.strokeStyle = isLight ? 'rgba(29,78,216,0.28)' : 'rgba(56,189,248,0.38)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(28, 28, w - 56, h - 56);
+
+      // Geometric Prism Emblem (right side)
+      ctx.save();
+      ctx.translate(w - 170, 175);
+      ctx.strokeStyle = isLight ? '#d97706' : '#f5b942';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 84, 30, -0.35, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = isLight ? '#1d4ed8' : '#38bdf8';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 84, 30, 0.35, 0, Math.PI * 2);
+      ctx.stroke();
+      // Diamond prism
+      ctx.beginPath();
+      ctx.moveTo(0, -56); ctx.lineTo(44, 0); ctx.lineTo(0, 56); ctx.lineTo(-44, 0); ctx.closePath();
+      const prismGrad = ctx.createLinearGradient(-44, -56, 44, 56);
+      prismGrad.addColorStop(0, isLight ? 'rgba(29,78,216,0.24)' : 'rgba(56,189,248,0.45)');
+      prismGrad.addColorStop(1, isLight ? 'rgba(217,119,6,0.34)' : 'rgba(245,185,66,0.45)');
+      ctx.fillStyle = prismGrad;
+      ctx.fill();
+      ctx.strokeStyle = isLight ? '#1e3a8a' : '#eef4ff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      // Header metadata
+      ctx.fillStyle = isLight ? '#d97706' : '#f5b942';
+      ctx.font = '700 18px "Noto Sans SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('TIME CAPSULE POSTCARD · 2026 → 2036', 64, 84);
+
+      ctx.fillStyle = isLight ? '#0f172a' : '#ffffff';
+      ctx.font = '800 38px "Noto Sans SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('致十年后的自己', 64, 142);
+
+      // Divider
+      const lineGrad = ctx.createLinearGradient(64, 0, 420, 0);
+      lineGrad.addColorStop(0, isLight ? '#1d4ed8' : '#38bdf8');
+      lineGrad.addColorStop(1, isLight ? '#d97706' : '#f5b942');
+      ctx.fillStyle = lineGrad;
+      ctx.fillRect(64, 166, 260, 4);
+
+      // Message text
+      ctx.fillStyle = isLight ? '#1e293b' : '#e2ecff';
+      ctx.font = '500 25px "Noto Serif SC", "Noto Sans SC", "Microsoft YaHei", serif';
+      wrapText(ctx, '“' + (cardMessage.value.trim() || '保持热爱，继续生长。') + '”', 64, 232, 620, 44);
+
+      // Footer
+      ctx.fillStyle = isLight ? '#475569' : '#9db2d4';
+      ctx.font = '600 18px "Noto Sans SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('FROM: ' + (cardSender.value.trim() || '黎昕'), 64, h - 92);
+      ctx.fillText('GPNU · 教育技术学（师范）2班 · 个人IP互动主页', 64, h - 58);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = isLight ? '#1d4ed8' : '#38bdf8';
+      ctx.font = '700 22px "Noto Sans SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('LI XIN · PRISM', w - 64, h - 64);
+      ctx.textAlign = 'left';
+    }
+
+    [cardSender, cardMessage, cardStyle].forEach(el => el.addEventListener('input', drawPostcard));
+    document.getElementById('randomQuoteBtn').addEventListener('click', () => {
+      const idx = Math.floor(Math.random() * presetQuotes.length);
+      cardMessage.value = presetQuotes[idx];
+      drawPostcard();
+    });
+    document.getElementById('downloadCardBtn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = '黎昕_2036未来明信片.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+    drawPostcard();
+  </script>
+</body>
+</html>
